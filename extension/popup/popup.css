@@ -1,0 +1,106 @@
+:root {
+  --green: #16a34a;
+  --gray: #949ba8;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #ffffff;
+  --track: #d1d5db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e8eb;
+    --muted: #9aa1ac;
+    --border: #2f343b;
+    --bg: #1c1f24;
+    --track: #4b525c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 300px;
+  margin: 0;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.title { font-size: 15px; font-weight: 600; }
+.status { color: var(--muted); font-size: 12px; }
+.status.active { color: var(--green); }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.row.disabled .row-label { color: var(--muted); }
+.row-text { min-width: 0; }
+.row-label { font-weight: 500; }
+.row-hint {
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.switch input:disabled { cursor: default; }
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--track);
+  transition: background .15s;
+}
+.slider::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .15s;
+}
+.switch input:checked + .slider { background: var(--green); }
+.switch input:checked + .slider::before { transform: translateX(16px); }
+.switch input:disabled + .slider { opacity: .5; }
+.switch input:focus-visible + .slider { outline: 2px solid var(--green); outline-offset: 2px; }
+
+.footer {
+  padding: 10px 16px;
+  color: var(--muted);
+  font-size: 11px;
+}

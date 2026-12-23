@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img class="logo" id="logo" src="../icons/off-32.png" alt="" width="24" height="24">
+    <div>
+      <div class="title">Ad Blocker</div>
+      <div class="status" id="status">…</div>
+    </div>
+  </header>
+
+  <section class="row" id="site-row">
+    <div class="row-text">
+      <div class="row-label">Блокировка на сайте</div>
+      <div class="row-hint" id="site-name">—</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="site-toggle" disabled>
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <section class="row">
+    <div class="row-text">
+      <div class="row-label">Защита включена</div>
+      <div class="row-hint">На всех сайтах</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="global-toggle" disabled>
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <footer class="footer">Фильтры: EasyList, EasyList Cookie List</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

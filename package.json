@@ -1,0 +1,14 @@
+{
+  "name": "add-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Браузерное расширение для блокировки рекламы и плашек cookies на основе EasyList",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:offline": "node scripts/build.mjs --offline"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
